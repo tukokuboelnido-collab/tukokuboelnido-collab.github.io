@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TukoKubo — El Nido, Palawan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d7a3a;
+      --green-mid: #3aaa5c;
+      --green-light: #7cc94a;
+      --green-pale: #e8f5eb;
+      --white: #ffffff;
+      --grey-light: #f4f4f4;
+      --grey-text: #666;
+      --dark: #1a2e1c;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--grey-light);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(122, 201, 74, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, rgba(45, 122, 58, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 0.5rem;
+      /* Remove grey background from logo */
+      mix-blend-mode: multiply;
+    }
+
+    .location-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .location-tag::before,
+    .location-tag::after {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--green-mid);
+      opacity: 0.5;
+    }
+
+    .tagline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--grey-text);
+      line-height: 1.6;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* Divider */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green-mid), transparent);
+      margin: 1.5rem auto;
+      animation: fadeIn 0.8s ease 0.2s both;
+    }
+
+    /* Links */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .section-label {
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      opacity: 0.5;
+      margin: 1rem 0 0.3rem;
+      padding-left: 0.25rem;
+      align-self: flex-start;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--dark);
+      background: var(--white);
+      border: 1.5px solid rgba(45, 122, 58, 0.1);
+      transition: all 0.22s ease;
+      animation: fadeUp 0.5s ease both;
+      box-shadow: 0 2px 8px rgba(45, 122, 58, 0.06);
+    }
+
+    .link-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--green-mid);
+      box-shadow: 0 6px 20px rgba(45, 122, 58, 0.15);
+    }
+
+    .link-item:nth-child(1) { animation-delay: 0.1s; }
+    .link-item:nth-child(2) { animation-delay: 0.18s; }
+    .link-item:nth-child(3) { animation-delay: 0.26s; }
+    .link-item:nth-child(4) { animation-delay: 0.34s; }
+    .link-item:nth-child(5) { animation-delay: 0.42s; }
+    .link-item:nth-child(6) { animation-delay: 0.50s; }
+
+    .link-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+    }
+
+    .icon-airbnb       { background: #fff0f0; }
+    .icon-airbnb-family{ background: #fff5ee; }
+    .icon-instagram    { background: #fdf0f8; }
+    .icon-facebook     { background: #f0f4ff; }
+    .icon-threads      { background: var(--green-pale); }
+    .icon-tiktok       { background: #f0faf4; }
+
+    .link-text { flex: 1; }
+
+    .link-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .link-sub {
+      font-size: 0.73rem;
+      font-weight: 300;
+      color: var(--grey-text);
+      margin-top: 0.1rem;
+      display: block;
+    }
+
+    .link-arrow {
+      font-size: 0.85rem;
+      color: var(--green-mid);
+      opacity: 0.4;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .link-item:hover .link-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--grey-text);
+      opacity: 0.5;
+      letter-spacing: 0.05em;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <img src="logo.jpg" alt="TukoKubo" class="logo">
+      <div class="location-tag">El Nido, Palawan</div>
+      <p class="tagline">Honest travel research for backpackers exploring all of Palawan. Zero fluff.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="links">
+
+      <div class="section-label">Stay with us</div>
+
+      <a href="https://airbnb.com/h/tukokubo" target="_blank" class="link-item">
+        <div class="link-icon icon-airbnb">🏡</div>
+        <div class="link-text">
+          <span class="link-label">TukoKubo Cottage</span>
+          <span class="link-sub">Airbnb · El Nido · Sleeps 4</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="https://airbnb.com/h/tukokubofamily" target="_blank" class="link-item">
+        <div class="link-icon icon-airbnb-family">🏘️</div>
+        <div class="link-text">
+          <span class="link-label">TukoKubo Family</span>
+          <span class="link-sub">Airbnb · El Nido · Sleeps 4</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <div class="section-label">Follow the research</div>
+
+      <a href="https://www.threads.com/@tukokuboelnido" target="_blank" class="link-item">
+        <div class="link-icon icon-threads">🧵</div>
+        <div class="link-text">
+          <span class="link-label">Threads</span>
+          <span class="link-sub">Deep dives · Honest guides · Real info</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="https://www.tiktok.com/@tukokubo" target="_blank" class="link-item">
+        <div class="link-icon icon-tiktok">🎬</div>
+        <div class="link-text">
+          <span class="link-label">TikTok</span>
+          <span class="link-sub">Palawan in 30 seconds</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="https://www.instagram.com/tukokuboelnido/" target="_blank" class="link-item">
+        <div class="link-icon icon-instagram">📸</div>
+        <div class="link-text">
+          <span class="link-label">Instagram</span>
+          <span class="link-sub">@tukokuboelnido</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="https://www.facebook.com/tukokubo" target="_blank" class="link-item">
+        <div class="link-icon icon-facebook">👥</div>
+        <div class="link-text">
+          <span class="link-label">Facebook</span>
+          <span class="link-sub">Community · Updates · Tips</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+    </div>
+
+    <div class="footer">
+      © TukoKubo · El Nido, Palawan, Philippines
+    </div>
+
+  </div>
+</body>
+</html>
